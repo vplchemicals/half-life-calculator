@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "half-life-calculator"
+abstract: "A small JavaScript implementation of a one-compartment pharmacokinetic model with first-order absorption and elimination. It draws how the level of a medicine falls after a single dose as a share of the peak, and estimates the share remaining at bedtime and on waking. Inputs are published average half-lives and times to peak for modafinil and armodafinil. Includes tests that reproduce the published reference values. Educational use only; not medical advice."
+authors:
+  - name: "VPL Chemicals"
+version: "1.0.0"
+date-released: "2026-12-18"
+license: MIT
+repository-code: "https://github.com/vplchemicals/half-life-calculator"
+url: "https://vplchemicals.github.io/half-life-calculator/"
+keywords:
+  - pharmacokinetics
+  - half-life
+  - one-compartment model
+  - javascript
+  - calculator
