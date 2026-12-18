@@ -59,6 +59,22 @@ The band comes only from the gap between dose time and bedtime: 12 hours or more
 - The output is not a personal prediction and says nothing about how a person will feel or sleep.
 - This is not medical advice. Modafinil and armodafinil are prescription-only medicines. Dose and timing are decisions for a prescriber or pharmacist.
 
+## Related
+
+- Live demo: https://vplchemicals.github.io/half-life-calculator/
+- Embeddable widget and developer documentation: https://half-life-calculator-widget.netlify.app/
+- Method and sources: https://vplchemicals.notion.site/Sleep-timing-calculator-method-and-sources-43abe998bf87800c811bf58fb7bc4c38
+- Step-by-step notebook: https://observablehq.com/@vplchemicals/how-a-half-life-curve-is-calculated-step-by-step
+- Runnable pen: https://codepen.io/VPLChemicals/pen/01a28803-4037-7efb-a7e4-21e6d4000270
+- Chart of the curves: https://datawrapper.dwcdn.net/woYgG/1/
+- Dataset (0 to 48 hours): https://www.kaggle.com/datasets/vplchemicals/half-life-curves-modafinil-and-armodafinil
+- Development notes: https://vplchemicals.bearblog.dev/
+- Mirror: https://gitlab.com/vplchemicals/half-life-calculator
+
+## Cite
+
+VPL Chemicals. half-life-calculator (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25372063
+
 ## Licence
 
 MIT. Maintained by VPL Chemicals.
