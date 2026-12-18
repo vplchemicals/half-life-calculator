@@ -1,0 +1,12 @@
+{
+  "name": "half-life-calculator",
+  "version": "1.0.0",
+  "description": "One-compartment half-life curve and sleep timing estimate in plain JavaScript. Educational, not medical advice.",
+  "main": "core.js",
+  "files": ["core.js", "LICENSE", "README.md"],
+  "scripts": { "test": "node test.js" },
+  "keywords": ["half-life", "pharmacokinetics", "one-compartment-model", "calculator", "sleep-timing"],
+  "homepage": "https://vplchemicals.net/modafinil-armodafinil-sleep-calculator/",
+  "author": "VPL Chemicals",
+  "license": "MIT"
+}

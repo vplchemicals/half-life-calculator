@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Half-life calculator demo</title>
+<meta name="description" content="">
+<style>
+  :root { --ink:#063a44; --brand:#0b5563; --accent:#16a394; --line:#d7e3e5; --bg:#f6fafa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:1.6rem; margin:0 0 8px; color:var(--brand); }
+  h2 { font-size:1.15rem; margin:32px 0 8px; color:var(--brand); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; margin-top:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  label { display:block; font-size:.85rem; font-weight:600; margin-bottom:4px; }
+  select, input[type=time], input[type=number] { width:100%; padding:8px; border:1px solid var(--line); border-radius:6px; font:inherit; color:inherit; background:#fff; }
+  .check { display:flex; align-items:center; gap:8px; margin-top:22px; font-weight:600; font-size:.9rem; }
+  canvas { width:100%; height:260px; display:block; margin-top:8px; }
+  .out { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:12px; }
+  .out div { background:var(--bg); border-radius:8px; padding:10px; }
+  .out b { display:block; font-size:1.3rem; color:var(--brand); }
+  .out span { font-size:.8rem; }
+  #verdict { margin-top:12px; font-weight:700; }
+  .note { font-size:.85rem; color:#47666c; }
+  .team:empty { display:none; }
+  a { color:var(--brand); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Half-life calculator demo</h1>
+  <!-- TEAM: write a 3-4 line intro inside this paragraph (what the demo shows, in your own words) -->
+  <p class="team" id="intro"></p>
+
+  <div class="card">
+    <div class="grid">
+      <div><label for="mol">Ingredient</label>
+        <select id="mol"><option value="modafinil">Modafinil</option><option value="armodafinil">Armodafinil</option></select></div>
+      <div><label for="dose">Dose time</label><input id="dose" type="time" value="08:00"></div>
+      <div><label for="bed">Bedtime</label><input id="bed" type="time" value="22:30"></div>
+      <div><label for="sleep">Hours of sleep</label><input id="sleep" type="number" min="3" max="12" step="0.5" value="8"></div>
+      <div><label class="check"><input id="food" type="checkbox"> Taken with food</label></div>
+    </div>
+    <canvas id="chart" width="1400" height="520" aria-label="Level over time chart"></canvas>
+    <div class="out">
+      <div><b id="gap">-</b><span>hours from dose to bedtime</span></div>
+      <div><b id="atbed">-</b><span>of peak level at bedtime</span></div>
+      <div><b id="atwake">-</b><span>of peak level on waking</span></div>
+    </div>
+    <p id="verdict"></p>
+    <p class="note">Values come from published average figures. This is not a personal prediction and not medical advice. These medicines are prescription-only: timing is for your prescriber or pharmacist to decide.</p>
+  </div>
+
+  <h2>How it works</h2>
+  <!-- TEAM: write 4-6 lines here (the model in plain words, where the numbers come from) -->
+  <p class="team" id="how"></p>
+
+  <h2>Sources</h2>
+  <!-- TEAM: add the source list here, one <li> per source with its link -->
+  <ul class="team" id="sources"></ul>
+
+  <h2>Full version</h2>
+  <!-- TEAM: one line in your own words, with the anchor "full sleep timing calculator" -->
+  <p class="team" id="full"></p>
+
+  <p class="note">Code: MIT licence. Maintained by VPL Chemicals.</p>
+</main>
+<script src="core.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var cv = $('chart'), ctx = cv.getContext('2d');
+  var HOURS = 36;
+
+  function draw() {
+    var mol = $('mol').value, food = $('food').checked;
+    var sleep = Number($('sleep').value) || 8;
+    var res = estimate(mol, $('dose').value, $('bed').value, sleep, food);
+    var curve = buildCurve(MOLECULES[mol], food);
+    var W = cv.width, H = cv.height, L = 90, R = 30, T = 30, B = 70;
+    var x = function (h) { return L + (W - L - R) * h / HOURS; };
+    var y = function (v) { return T + (H - T - B) * (1 - v); };
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.font = '24px system-ui, Arial'; ctx.fillStyle = '#47666c'; ctx.strokeStyle = '#d7e3e5'; ctx.lineWidth = 2;
+    for (var p = 0; p <= 100; p += 25) {
+      ctx.beginPath(); ctx.moveTo(L, y(p / 100)); ctx.lineTo(W - R, y(p / 100)); ctx.stroke();
+      ctx.textAlign = 'right'; ctx.fillText(p + '%', L - 12, y(p / 100) + 8);
+    }
+    ctx.textAlign = 'center';
+    for (var h = 0; h <= HOURS; h += 6) ctx.fillText(h + ' h', x(h), H - B + 34);
+    ctx.fillText('hours after dose', (L + W - R) / 2, H - 8);
+
+    // sleep window
+    var g = res.hoursToBedtime;
+    ctx.fillStyle = 'rgba(11,85,99,0.10)';
+    ctx.fillRect(x(g), T, Math.max(0, x(Math.min(HOURS, g + sleep)) - x(g)), H - T - B);
+
+    // curve
+    ctx.beginPath(); ctx.strokeStyle = '#16a394'; ctx.lineWidth = 5;
+    for (var t = 0; t <= HOURS; t += 0.1) { var px = x(t), py = y(curve(t)); t === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); }
+    ctx.stroke();
+
+    // markers
+    [[g, 'bedtime'], [g + sleep, 'wake']].forEach(function (m) {
+      if (m[0] > HOURS) return;
+      ctx.fillStyle = '#0b5563'; ctx.beginPath(); ctx.arc(x(m[0]), y(curve(m[0])), 9, 0, Math.PI * 2); ctx.fill();
+      ctx.fillText(m[1], x(m[0]), y(curve(m[0])) - 18);
+    });
+
+    $('gap').textContent = (Math.round(g * 10) / 10) + ' h';
+    $('atbed').textContent = res.levelAtBedtime;
+    $('atwake').textContent = res.levelOnWaking;
+    $('verdict').textContent = res.verdict;
+  }
+  ['mol', 'dose', 'bed', 'sleep', 'food'].forEach(function (id) { $(id).addEventListener('input', draw); });
+  draw();
+})();
+</script>
+</body>
+</html>
