@@ -7,6 +7,7 @@
   "scripts": { "test": "node test.js" },
   "keywords": ["half-life", "pharmacokinetics", "one-compartment-model", "calculator", "sleep-timing"],
   "homepage": "https://vplchemicals.net/modafinil-armodafinil-sleep-calculator/",
+  "repository": { "type": "git", "url": "git+https://github.com/vplchemicals/half-life-calculator.git" },
   "author": "VPL Chemicals",
   "license": "MIT"
 }

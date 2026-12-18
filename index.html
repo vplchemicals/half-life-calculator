@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Half-life calculator demo</title>
-<meta name="description" content="">
+<meta name="description" content="Open-source demo of a one-compartment half-life model: see what share of the peak level is left at bedtime and on waking.">
 <style>
   :root { --ink:#063a44; --brand:#0b5563; --accent:#16a394; --line:#d7e3e5; --bg:#f6fafa; }
   * { box-sizing:border-box; }
@@ -31,8 +31,7 @@
 <body>
 <main>
   <h1>Half-life calculator demo</h1>
-  <!-- TEAM: write a 3-4 line intro inside this paragraph (what the demo shows, in your own words) -->
-  <p class="team" id="intro"></p>
+  <p class="team" id="intro">This demo draws how the level of modafinil or armodafinil falls after a single dose, using published average half-lives. Set a dose time and a bedtime to see what share of the peak level is still there when you go to bed and when you wake up.</p>
 
   <div class="card">
     <div class="grid">
@@ -54,16 +53,13 @@
   </div>
 
   <h2>How it works</h2>
-  <!-- TEAM: write 4-6 lines here (the model in plain words, where the numbers come from) -->
-  <p class="team" id="how"></p>
+  <p class="team" id="how">The curve comes from a one-compartment model: the medicine is absorbed at one rate and cleared at another. The clearance rate comes from the half-life. The absorption rate is set so that the peak lands at the published time to peak, which is later when the dose is taken with food. Everything is shown as a share of the peak, not as a blood concentration.</p>
 
   <h2>Sources</h2>
-  <!-- TEAM: add the source list here, one <li> per source with its link -->
-  <ul class="team" id="sources"></ul>
+  <ul class="team" id="sources"><li>US FDA prescribing information for modafinil and armodafinil (half-life, time to peak, effect of food)</li><li>Australian TGA product information for modafinil and armodafinil</li><li>Code and tests: <a href="https://github.com/vplchemicals/half-life-calculator">github.com/vplchemicals/half-life-calculator</a></li></ul>
 
   <h2>Full version</h2>
-  <!-- TEAM: one line in your own words, with the anchor "full sleep timing calculator" -->
-  <p class="team" id="full"></p>
+  <p class="team" id="full">The <a href="https://vplchemicals.net/modafinil-armodafinil-sleep-calculator/">full sleep timing calculator</a> has the complete table and a longer explanation of what the numbers do and do not mean.</p>
 
   <p class="note">Code: MIT licence. Maintained by VPL Chemicals.</p>
 </main>
