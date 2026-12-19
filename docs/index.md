@@ -47,6 +47,8 @@ Every level is a share of the peak, from 0 to 100 percent. It is not a blood con
 ## More
 
 - [Curve data, 0 to 48 hours (Kaggle)](https://www.kaggle.com/datasets/vplchemicals/half-life-curves-modafinil-and-armodafinil)
+- [Curve data on Hugging Face](https://huggingface.co/datasets/vplchemicals/half-life-curves)
+- [Citable copy with a DOI (Figshare)](https://doi.org/10.6084/m9.figshare.35439130)
 - [Build write-up (DEV)](https://dev.to/vplchemicals/building-a-browser-only-half-life-calculator-in-plain-javascript-1hi5)
 - [Design notes (Hashnode)](https://vplchemicals.hashnode.dev/designing-a-health-calculator-making-estimates-clear-and-useful)
 
