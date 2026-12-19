@@ -1,0 +1,12 @@
+site_name: Half-Life Calculator
+site_description: Documentation for an open-source one-compartment half-life calculator in plain JavaScript.
+repo_url: https://github.com/vplchemicals/half-life-calculator
+theme:
+  name: readthedocs
+nav:
+  - Overview: index.md
+  - The model: method.md
+  - Functions: api.md
+markdown_extensions:
+  - admonition
+  - tables
