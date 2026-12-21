@@ -2,7 +2,7 @@
 
 A small JavaScript model that draws how the level of a medicine falls after a single dose and estimates how much is left at bedtime and on waking. It has no dependencies and runs in the browser or in Node.
 
-The numbers in this version are for two prescription-only wakefulness medicines, modafinil and armodafinil. The code is maintained by VPL Chemicals and is the same model that runs in the [sleep timing calculator](https://vplchemicals.net/modafinil-armodafinil-sleep-calculator/).
+The numbers in this version are for two prescription-only wakefulness medicines, modafinil and armodafinil. The code is maintained by [VPL Chemicals](https://vplchemicals.net/) and is the same model that runs in the [sleep timing calculator](https://vplchemicals.net/modafinil-armodafinil-sleep-calculator/).
 
 !!! note
     This is an educational tool. It is not medical advice. Dose and timing are decisions for a prescriber or pharmacist.
