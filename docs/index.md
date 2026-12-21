@@ -49,6 +49,12 @@ Every level is a share of the peak, from 0 to 100 percent. It is not a blood con
 - [Curve data, 0 to 48 hours (Kaggle)](https://www.kaggle.com/datasets/vplchemicals/half-life-curves-modafinil-and-armodafinil)
 - [Curve data on Hugging Face](https://huggingface.co/datasets/vplchemicals/half-life-curves)
 - [Citable copy with a DOI (Figshare)](https://doi.org/10.6084/m9.figshare.35439130)
+- [Four worked examples, with curves](https://half-life-worked-examples.onrender.com/)
+- [Food and time to peak, with charts](https://half-life-food-effect.pages.dev/)
+- [Plain-English glossary of the terms used here](https://half-life-glossary.mystrikingly.com/)
+- [Plotting the curves in Python (Kaggle notebook)](https://www.kaggle.com/code/vplchemicals/plotting-half-life-curves-modafinil-armodafinil)
+- [The demo as a Hugging Face Space](https://huggingface.co/spaces/vplchemicals/half-life-calculator)
+- [Usage example (Gist)](https://gist.github.com/vplchemicals/a292656683298d1d0ef13c245e9ae6a0)
 - [Build write-up (DEV)](https://dev.to/vplchemicals/building-a-browser-only-half-life-calculator-in-plain-javascript-1hi5)
 - [Design notes (Hashnode)](https://vplchemicals.hashnode.dev/designing-a-health-calculator-making-estimates-clear-and-useful)
 
